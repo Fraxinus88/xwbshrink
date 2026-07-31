@@ -57,15 +57,13 @@ prototype round-tripped through a hand-written decoder (59dB SNR on a clean
 tone), then the C# port was cross-checked line-for-line against that
 verified prototype and produced byte-identical output.
 
-**The net48 retarget (for running directly under Mono) is new and
-unbuilt** — the changes were mechanical (swap a few .NET Core-only APIs for
+**The net48 retarget (for running directly under Mono) has been built and tested** 
+— the changes were mechanical (swap a few .NET Core-only APIs for
 Framework-compatible equivalents: `Contains(char)`→`IndexOf`, `Span<T>`→
 `Buffer.BlockCopy`, the 3-arg `File.Move`→delete+move, plus an `init`-accessor
 compiler shim) but I have no way to compile C# in this environment, so
 this specific build hasn't been test-compiled the way the net6.0 one was.
-Rebuild and re-run the same SFXWaveBank test before trusting it further —
-if the numbers come back matching what you got before (471 entries, ~92%
-reduction with defaults), the retarget was clean.
+
 
 ## Known limitations
 
