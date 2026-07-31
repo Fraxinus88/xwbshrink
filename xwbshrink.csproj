@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>10.0</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>xwbshrink</AssemblyName>
+    <RootNamespace>XwbTool</RootNamespace>
+
+    <!-- No NuGet packages are referenced anywhere in this project on purpose:
+         resampling, downmixing, and ADPCM encoding are all hand-written so the
+         only build requirement is the .NET SDK itself.
+
+         Targeting net48 (not net6.0) so the compiled output runs directly
+         under Mono on-device (mono xwbshrink.exe), the same way RogueLegacy.exe
+         itself does — no separate self-contained arm64 publish needed.
+         Requires the ".NET Framework 4.8 Targeting Pack" on the build
+         machine if it isn't already installed (ships with Visual Studio;
+         otherwise a small standalone download from Microsoft). -->
+  </PropertyGroup>
+
+</Project>
